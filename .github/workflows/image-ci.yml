@@ -2,7 +2,7 @@ name: Image security
 
 on:
   push:
-    branches: [dev, main]
+    branches: [verify-ghcr-20261219]
   pull_request:
   workflow_dispatch:
 
@@ -71,7 +71,7 @@ jobs:
   publish:
     name: image / publish-ghcr (${{ matrix.service }})
     needs: [scan]
-    if: github.event_name == 'push' && github.repository == 'blog-rs/blog-rs'
+    if: github.event_name == 'push' && github.repository == 'chickun-io/blog-rs'
     strategy:
       fail-fast: false
       matrix:
